@@ -17,3 +17,15 @@ input {
 .input-box {
   width: 30%;
 }
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.success {
+  color: green;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
