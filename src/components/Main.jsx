@@ -1,12 +1,12 @@
-import {useState, useRef, useEffect} from "react"
+import {useState, useRef, useEffect, useMemo} from "react"
 
 const Main = () => {
 
-    const [name, setName] = useState("");
+    // const [name, setName] = useState("");
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
-    const [specialization, setSpecialization] = useState("");
-    const [experience, setExperience] = useState("");
+    // const [specialization, setSpecialization] = useState("");
+    // const [experience, setExperience] = useState("");
     const [description, setDescription] = useState("");
     const [errors, setErrors] = useState({});
 
@@ -14,6 +14,11 @@ const Main = () => {
     const [usernameValid, setUsernameValid] = useState(null);
     const [passwordValid, setPasswordValid] = useState(null);
     const [descriptionValid, setDescriptionValid] = useState(null);
+
+
+    const nameRef = useRef();
+    const specializationRef = useRef();
+    const experienceRef = useRef();
 
 
     const letters = "abcdefghijklmnopqrstuvwxyz";
@@ -25,6 +30,10 @@ const Main = () => {
         e.preventDefault()
 
         const errors = {}
+
+        const name = nameRef.current.value;
+        const specialization = specializationRef.current.value;
+        const experience = experienceRef.current.value;
 
         if(!name.trim()) errors.name = "Il nome completo è obbligatorio"
         if(!username.trim()) errors.username = "L'username è obbligatorio"
@@ -99,8 +108,7 @@ const Main = () => {
                 <label htmlFor="">Inserisci il nome completo</label>
                 <input 
                 type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                ref={nameRef}
                 placeholder="es: Giovanni Rossi..."/>
                 {errors.name && <p className="error">{errors.name}</p>}
 
@@ -132,8 +140,8 @@ const Main = () => {
                 <select 
                 id="specialization" 
                 name="specialization" 
-                value={specialization}
-                onChange={(e) => setSpecialization(e.target.value)}>
+                ref={specializationRef}
+                >
                     <option value="">-- Seleziona --</option>
                     <option value="frontend">Front-End Development</option>
                     <option value="backend">Back-End Development</option>
@@ -147,8 +155,7 @@ const Main = () => {
                 <label htmlFor="">Inserisci gli anni di esperienza</label>
                 <input 
                 type="number"
-                value={experience}
-                onChange={(e) => setExperience(e.target.value)} 
+                ref={experienceRef} 
                 placeholder="..." />
                 {errors.experience && <p className="error">{errors.experience}</p>}
 
